@@ -38,15 +38,22 @@ def list_subnets_to_excel(base_network_cidr, new_prefix, filename='subnets.xlsx'
             })
 
         df = pd.DataFrame(data)
-        # Save to Excel with line breaks preserved
-        df.to_excel(filename, index=False, engine='openpyxl')
 
-        print(f"Excel file '{filename}' created successfully!")
+        # Save to Excel with line breaks preserved
+        try:
+            df.to_excel(filename, index=False, engine='openpyxl')
+            print(f"Excel file '{filename}' created successfully!")
+        except Exception as e:
+            print(f"Error writing Excel file: {e}")
 
     except ValueError as e:
         print(f"Invalid input: {e}")
 
 if __name__ == "__main__":
     base_network = input("Enter base network (e.g., 192.168.10.0/24): ")
-    new_prefix = int(input("Enter new subnet prefix (e.g., 27): "))
+    try:
+        new_prefix = int(input("Enter new subnet prefix (e.g., 27): "))
+    except ValueError:
+        print("Prefix must be an integer.")
+        exit()
     list_subnets_to_excel(base_network, new_prefix)
